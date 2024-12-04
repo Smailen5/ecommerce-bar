@@ -1,5 +1,5 @@
-import { products } from '@/config/db';
 import ProductCard from '@/components/molecules/ProductCard';
+import { products } from '@/config/db';
 
 export default function Products() {
   return (
@@ -7,7 +7,7 @@ export default function Products() {
       <h1 className='text-4xl font-bold mb-8'>I Nostri Prodotti</h1>
 
       {/* Vista Mobile: Lista */}
-      <div className='md:hidden space-y-6'>
+      <div className='md:hidden flex flex-col gap-4'>
         {products.map((product, index) => (
           <ProductCard
             key={product.id}

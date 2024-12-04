@@ -1,33 +1,33 @@
-import { Button } from '@/components/ui/button';
-import Image from 'next/image';
-import { StaticImageData } from 'next/image';
+import Image, { StaticImageData } from 'next/image';
+import Link from 'next/link';
 
 type ProductCardProps = {
+  id: number;
   title: string;
   price: number;
   image: string | StaticImageData;
-  description: string;
+  category: string;
 };
 
-export default function ProductCard({ title, price, image, description }: ProductCardProps) {
+export default function ProductCard({
+  id,
+  title,
+  price,
+  image,
+  category,
+}: ProductCardProps) {
   return (
-    <div className='bg-card rounded-lg shadow overflow-hidden'>
-      <div className='relative h-48 md:h-64'>
-        <Image
-          src={image}
-          alt={title}
-          fill
-          className='object-cover'
-        />
-      </div>
-      <div className='p-4'>
-        <h3 className='font-bold text-lg mb-2'>{title}</h3>
-        <p className='text-muted-foreground text-sm mb-4'>{description}</p>
-        <div className='flex items-center justify-between'>
+    <Link href={`/products/${id}`} className='group'>
+      <div className='bg-card rounded-lg shadow overflow-hidden transition-transform hover:scale-[1.02]'>
+        <div className='relative h-48 md:h-64'>
+          <Image src={image} alt={title} fill className='object-cover' />
+        </div>
+        <div className='p-4'>
+          <h3 className='font-bold text-lg mb-1'>{title}</h3>
+          <p className='text-muted-foreground text-sm mb-2'>{category}</p>
           <span className='text-lg font-bold'>€{price.toFixed(2)}</span>
-          <Button>Aggiungi al carrello</Button>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

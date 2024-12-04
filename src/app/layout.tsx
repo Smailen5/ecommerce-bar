@@ -1,4 +1,5 @@
 import Navbar from '@/components/atoms/Navbar';
+import Footer from '@/components/atoms/Footer';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
@@ -27,10 +28,11 @@ export default function RootLayout({
   return (
     <html lang='it'>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
         <Navbar />
-        <main>{children}</main>
+        <main className="pt-16 flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

@@ -13,6 +13,10 @@ export const navigationLinks: NavItem[] = [
     href: '/products',
   },
   {
+    title: 'Chi Siamo',
+    href: '/about',
+  },
+  {
     title: 'Checkout',
     href: '/checkout',
   },

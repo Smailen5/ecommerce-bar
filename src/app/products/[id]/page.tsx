@@ -5,8 +5,15 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 
-export default function ProductPage({ params }: { params: { id: string } }) {
-  const product = products.find(p => p.id === parseInt(params.id));
+interface Props {
+  params: {
+    id: string;
+  };
+}
+
+export default async function ProductPage({ params }: Props) {
+  const id = await Promise.resolve(parseInt(params.id));
+  const product = products.find(p => p.id === id);
 
   if (!product) {
     notFound();
@@ -29,7 +36,9 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           <Image
             src={product.image}
             alt={product.title}
+            priority
             fill
+            sizes="(max-width: 768px) 100vw, 50vw"
             className='object-cover rounded-lg'
           />
         </div>

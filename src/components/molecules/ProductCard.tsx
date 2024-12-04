@@ -7,6 +7,7 @@ type ProductCardProps = {
   price: number;
   image: string | StaticImageData;
   category: string;
+  priority?: boolean;
 };
 
 export default function ProductCard({
@@ -15,12 +16,20 @@ export default function ProductCard({
   price,
   image,
   category,
+  priority = false,
 }: ProductCardProps) {
   return (
     <Link href={`/products/${id}`} className='group'>
       <div className='bg-card rounded-lg shadow overflow-hidden transition-transform hover:scale-[1.02]'>
         <div className='relative h-48 md:h-64'>
-          <Image src={image} alt={title} fill className='object-cover' />
+          <Image
+            src={image}
+            alt={title}
+            fill
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className='object-cover'
+          />
         </div>
         <div className='p-4'>
           <h3 className='font-bold text-lg mb-1'>{title}</h3>

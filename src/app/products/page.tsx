@@ -8,28 +8,22 @@ export default function Products() {
 
       {/* Vista Mobile: Lista */}
       <div className='md:hidden space-y-6'>
-        {products.map((product) => (
+        {products.map((product, index) => (
           <ProductCard
             key={product.id}
-            id={product.id}
-            title={product.title}
-            price={product.price}
-            image={product.image}
-            category={product.category}
+            {...product}
+            priority={index < 2}
           />
         ))}
       </div>
 
       {/* Vista Tablet/Desktop: Griglia */}
       <div className='hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6'>
-        {products.map((product) => (
+        {products.map((product, index) => (
           <ProductCard
             key={product.id}
-            id={product.id}
-            title={product.title}
-            price={product.price}
-            image={product.image}
-            category={product.category}
+            {...product}
+            priority={index < 6}
           />
         ))}
       </div>

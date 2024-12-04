@@ -1,6 +1,9 @@
 import ginImage from '@/assets/images/products/gin.jpg';
 import rumImage from '@/assets/images/products/rum.jpg';
 import whiskyImage from '@/assets/images/products/whisky.jpg';
+import vodkaImage from '@/assets/images/products/belvedere.jpg';
+import liquoriImage from '@/assets/images/products/disaronno.jpg';
+
 import { StaticImageData } from 'next/image';
 
 export type Product = {
@@ -96,7 +99,7 @@ export const products: Product[] = [
     id: 10,
     title: 'Belvedere',
     price: 45.99,
-    image: ginImage, // Sostituire con vodkaImage
+    image: vodkaImage,
     description: 'Vodka polacca premium da segale',
     category: 'vodka',
   },
@@ -104,7 +107,7 @@ export const products: Product[] = [
     id: 11,
     title: 'Grey Goose',
     price: 39.99,
-    image: ginImage, // Sostituire con vodkaImage
+    image: vodkaImage,
     description: 'Vodka francese da grano invernale',
     category: 'vodka',
   },
@@ -114,7 +117,7 @@ export const products: Product[] = [
     id: 12,
     title: 'Chartreuse Verde',
     price: 59.99,
-    image: ginImage, // Sostituire con liquoriImage
+    image: liquoriImage,
     description: 'Liquore francese con 130 erbe e piante',
     category: 'liquori',
   },
@@ -122,7 +125,7 @@ export const products: Product[] = [
     id: 13,
     title: 'Amaro del Capo',
     price: 24.99,
-    image: ginImage, // Sostituire con liquoriImage
+    image: liquoriImage,
     description: 'Amaro calabrese con 29 erbe e spezie',
     category: 'liquori',
   },
@@ -130,7 +133,7 @@ export const products: Product[] = [
     id: 14,
     title: 'Disaronno',
     price: 29.99,
-    image: ginImage, // Sostituire con liquoriImage
+    image: liquoriImage,
     description: 'Liquore italiano alle mandorle',
     category: 'liquori',
   },

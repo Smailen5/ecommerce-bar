@@ -1,9 +1,9 @@
-import { products } from '@/config/db';
 import { Button } from '@/components/ui/button';
-import Image from 'next/image';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import { products } from '@/config/db';
 import { ChevronLeft } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 interface Props {
   params: {
@@ -13,7 +13,7 @@ interface Props {
 
 export default async function ProductPage({ params }: Props) {
   const id = await Promise.resolve(parseInt(params.id));
-  const product = products.find(p => p.id === id);
+  const product = products.find((p) => p.id === id);
 
   if (!product) {
     notFound();
@@ -22,9 +22,9 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16'>
       <div className='mb-8'>
-        <Link href="/products">
-          <Button variant="ghost" className='flex items-center gap-2'>
-            <ChevronLeft className="h-4 w-4" />
+        <Link href='/products'>
+          <Button variant='ghost' className='flex items-center gap-2'>
+            <ChevronLeft className='h-4 w-4' />
             Torna ai Prodotti
           </Button>
         </Link>
@@ -38,7 +38,7 @@ export default async function ProductPage({ params }: Props) {
             alt={product.title}
             priority
             fill
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes='(max-width: 768px) 100vw, 50vw'
             className='object-cover rounded-lg'
           />
         </div>
@@ -53,9 +53,7 @@ export default async function ProductPage({ params }: Props) {
           {/* Prezzo e bottone sulla stessa linea */}
           <div className='flex items-center justify-between mb-6'>
             <p className='text-2xl font-bold'>€{product.price.toFixed(2)}</p>
-            <Button size="lg">
-              Aggiungi al Carrello
-            </Button>
+            <Button size='lg'>Aggiungi al Carrello</Button>
           </div>
 
           <div className='space-y-6 mb-8'>

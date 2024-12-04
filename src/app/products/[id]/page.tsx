@@ -4,16 +4,25 @@ import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Metadata } from "next";
 
-type Props = {
+interface PageProps {
   params: {
     id: string;
   };
-  searchParams: { [key: string]: string | string[] | undefined };
-};
+}
 
-export default async function ProductPage({ params }: Props) {
-  const id = await Promise.resolve(parseInt(params.id));
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const product = products.find(p => p.id === parseInt(params.id));
+
+  return {
+    title: product ? `${product.title} - Ecommerce Bar` : 'Prodotto non trovato',
+    description: product?.description || 'Prodotto non disponibile',
+  };
+}
+
+export default async function ProductPage({ params }: PageProps) {
+  const id = parseInt(params.id);
   const product = products.find((p) => p.id === id);
 
   if (!product) {

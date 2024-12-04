@@ -5,11 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-interface Props {
+type Props = {
   params: {
     id: string;
   };
-}
+  searchParams: { [key: string]: string | string[] | undefined };
+};
 
 export default async function ProductPage({ params }: Props) {
   const id = await Promise.resolve(parseInt(params.id));

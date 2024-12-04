@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import aboutImage from '@/assets/images/about.jpg';
 
 export default function AboutPage() {
   return (
@@ -15,7 +16,7 @@ export default function AboutPage() {
         </div>
         <div className='relative h-[400px]'>
           <Image
-            src='/about-image.jpg'
+            src={aboutImage}
             alt='Il nostro bar'
             fill
             className='object-cover rounded-lg'

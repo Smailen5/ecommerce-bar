@@ -1,9 +1,9 @@
-import { Button } from '@/components/ui/button';
-import { products } from '@/config/db';
-import { ChevronLeft } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { Button } from "@/components/ui/button";
+import { products } from "@/config/db";
+import { ChevronLeft } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 interface Props {
   params: {
@@ -20,58 +20,58 @@ export default async function ProductPage({ params }: Props) {
   }
 
   return (
-    <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16'>
-      <div className='mb-8'>
-        <Link href='/products'>
-          <Button variant='ghost' className='flex items-center gap-2'>
-            <ChevronLeft className='h-4 w-4' />
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mb-8">
+        <Link href="/products">
+          <Button variant="ghost" className="flex items-center gap-2">
+            <ChevronLeft className="h-4 w-4" />
             Torna ai Prodotti
           </Button>
         </Link>
       </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         {/* Immagine */}
-        <div className='relative h-[400px] md:h-[500px]'>
+        <div className="relative h-[400px] md:h-[500px]">
           <Image
             src={product.image}
             alt={product.title}
             priority
             fill
-            sizes='(max-width: 768px) 100vw, 50vw'
-            className='object-cover rounded-lg'
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="rounded-lg object-cover"
           />
         </div>
 
         {/* Dettagli */}
         <div>
-          <h1 className='text-4xl font-bold mb-2'>{product.title}</h1>
-          <p className='text-muted-foreground uppercase tracking-wide mb-4'>
+          <h1 className="mb-2 text-4xl font-bold">{product.title}</h1>
+          <p className="mb-4 uppercase tracking-wide text-muted-foreground">
             {product.category}
           </p>
 
           {/* Prezzo e bottone sulla stessa linea */}
-          <div className='flex items-center justify-between mb-6'>
-            <p className='text-2xl font-bold'>€{product.price.toFixed(2)}</p>
-            <Button size='lg'>Aggiungi al Carrello</Button>
+          <div className="mb-6 flex items-center justify-between">
+            <p className="text-2xl font-bold">€{product.price.toFixed(2)}</p>
+            <Button size="lg">Aggiungi al Carrello</Button>
           </div>
 
-          <div className='space-y-6 mb-8'>
-            <p className='text-lg'>{product.description}</p>
+          <div className="mb-8 space-y-6">
+            <p className="text-lg">{product.description}</p>
 
             <div>
-              <h2 className='text-xl font-bold mb-2'>Dettagli</h2>
-              <dl className='grid grid-cols-2 gap-4'>
-                <dt className='font-semibold'>Gradazione:</dt>
+              <h2 className="mb-2 text-xl font-bold">Dettagli</h2>
+              <dl className="grid grid-cols-2 gap-4">
+                <dt className="font-semibold">Gradazione:</dt>
                 <dd>{product.details.gradazione}</dd>
-                <dt className='font-semibold'>Provenienza:</dt>
+                <dt className="font-semibold">Provenienza:</dt>
                 <dd>{product.details.provenienza}</dd>
               </dl>
             </div>
 
             <div>
-              <h2 className='text-xl font-bold mb-2'>Note di Degustazione</h2>
-              <ul className='list-disc pl-5 space-y-1'>
+              <h2 className="mb-2 text-xl font-bold">Note di Degustazione</h2>
+              <ul className="list-disc space-y-1 pl-5">
                 {product.details.noteDegustazione.map((nota, i) => (
                   <li key={i}>{nota}</li>
                 ))}
@@ -79,7 +79,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
 
             <div>
-              <h2 className='text-xl font-bold mb-2'>Servizio Consigliato</h2>
+              <h2 className="mb-2 text-xl font-bold">Servizio Consigliato</h2>
               <p>{product.details.servizio}</p>
             </div>
           </div>

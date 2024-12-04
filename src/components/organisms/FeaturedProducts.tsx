@@ -1,5 +1,19 @@
+import ProductCard from "@/components/molecules/ProductCard";
 import { Button } from "@/components/ui/button";
+import { products } from "@/config/db";
 import Link from "next/link";
+
+function getRandomProductByCategory(category: string) {
+  const categoryProducts = products.filter((p) => p.category === category);
+  const randomIndex = Math.floor(Math.random() * categoryProducts.length);
+  return categoryProducts[randomIndex];
+}
+
+// Selezioniamo tre categorie diverse e un prodotto casuale per ognuna
+const categories = ["gin", "whisky", "rum"];
+const featuredProducts = categories.map((category) =>
+  getRandomProductByCategory(category)
+);
 
 export default function FeaturedProducts() {
   return (
@@ -9,8 +23,13 @@ export default function FeaturedProducts() {
           I Nostri Prodotti in Evidenza
         </h2>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {/* Prodotti in evidenza */}
-          {/* Puoi creare un componente ProductCard separato */}
+          {featuredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              {...product}
+              priority
+            />
+          ))}
         </div>
         <div className="mt-12 text-center">
           <Link href="/products">

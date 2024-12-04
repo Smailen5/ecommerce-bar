@@ -16,14 +16,14 @@ export default function Sidebar({
   return (
     <>
       <div
-        className={`fixed inset-0 bg-background/80 transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 bg-background/80 transition-opacity duration-300 md:hidden z-40 ${
           isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => setIsOpen(false)}
       />
 
       <div
-        className={`fixed inset-y-0 right-0 top-0 w-64 bg-background border-l shadow-lg transform transition-transform duration-300 ease-in-out ${
+        className={`fixed inset-y-0 right-0 top-0 w-64 bg-background border-l shadow-lg transform transition-transform duration-300 ease-in-out z-50 ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         } md:hidden`}
       >

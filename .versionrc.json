@@ -1,0 +1,11 @@
+{
+  "types": [
+    {"type": "feat", "section": "✨ Nuove Funzionalità"},
+    {"type": "fix", "section": " Correzioni"},
+    {"type": "refactor", "section": "♻️ Refactoring"},
+    {"type": "build", "section": "👷 Build e CI"},
+    {"type": "style", "section": "💄 Stile e UI"}
+  ],
+  "commitUrlFormat": "https://github.com/Smailen5/ecommerce-bar/commits/{{hash}}",
+  "compareUrlFormat": "https://github.com/Smailen5/ecommerce-bar/compare/{{previousTag}}...{{currentTag}}"
+}

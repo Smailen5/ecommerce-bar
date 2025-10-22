@@ -16,6 +16,8 @@ Questo progetto è stato reso pubblico per:
 
 # Anteprima
 
+Link: [deployed website](https://ecommerce-bar.vercel.app/)
+
 ![Anteprima](/src/assets/screen-shots/chrome-capture-2025-10-22.jpeg)
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

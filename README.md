@@ -1,3 +1,23 @@
+# 🚨 PROGETTO ARCHIVIATO
+
+## 📋 Informazioni Progetto
+- **Stato**: Archiviato ( Ottobre 2025 )
+- **Motivo**: Progetto dimostrativo per amici del bar - non è mai stato formalizzato
+- **Visibilità**: Pubblico per portfolio personale
+- **Ultimo aggiornamento**: [ 4 Dicembre 2024 ]
+
+## 🎯 Perché è pubblico?
+
+Questo progetto è stato reso pubblico per:
+- Mostrare competenze tecniche acquisite
+- Dimostrare esperienza di sviluppo
+- Portfolio personale per recruiter
+- Esempio di progetto e-commerce realizzato (non completo)
+
+# Anteprima
+
+![Anteprima](/src/assets/screen-shots/chrome-capture-2025-10-22.jpeg)
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

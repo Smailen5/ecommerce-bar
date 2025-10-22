@@ -6,6 +6,7 @@ import { products } from "@/config/db";
 import { useState } from "react";
 
 export default function Products() {
+  // Stato per la categoria attiva selezionata
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   // Estrai categorie uniche dai prodotti
